@@ -461,33 +461,6 @@ For complete API documentation, see [docs/API_REFERENCE.md](docs/API_REFERENCE.m
 
 ---
 
-## Documentation
-
-### Software Design Specification (SDS)
-
-Complete SDS documents available in `docs/`:
-- **SDS_01_Introduction.md** - Purpose, scope, definitions
-- **SDS_02_System_Overview.md** - Features, use cases, architecture
-- **SDS_03_Architectural_Design.md** - System architecture, components
-- **SDS_04_Detailed_Design.md** - Component design, data structures
-- **SDS_05_User_Interface_Design.md** - UI/UX design, wireframes
-- **SDS_06_External_Interface_Design.md** - API specifications, interfaces
-- **SDS_07_Non_Functional_Requirements.md** - Performance, security, reliability
-- **SDS_08_Design_Constraints.md** - Technical constraints, limitations
-- **SDS_09_Assumptions_Dependencies.md** - Assumptions, dependencies
-- **SDS_10_Appendices.md** - Glossary, references, diagrams
-
-### Additional Documentation
-
-- **[API_REFERENCE.md](docs/API_REFERENCE.md)** - Complete API endpoint documentation
-- **[DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)** - Database schema and data dictionary
-- **[SETUP_GUIDE.md](docs/SETUP_GUIDE.md)** - Detailed installation and setup instructions
-- **[SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md)** - System architecture and features
-- **[DEPLOYMENT.md](docs/DEPLOYMENT.md)** - Production deployment guide
-- **[docs/README.md](docs/README.md)** - Documentation index
-
----
-
 ## Database Schema
 
 The system uses 13 core tables:
@@ -577,18 +550,8 @@ See `backend/database/schema.sql` for complete schema and [docs/DATA_DICTIONARY.
 
 ---
 
-## License
-
-[Your License Here]
-
----
-
 ## Support
-
-For detailed documentation, see the [docs/](docs/) folder.
 
 For API documentation, visit `http://localhost:8000/docs` when the backend is running.
 
 ---
-
-**Version 1.0.0 - Production Ready**
