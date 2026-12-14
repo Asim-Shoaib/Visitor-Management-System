@@ -1,0 +1,38 @@
+# .sentinel/rules.snl: how Sentinel keeps this repo's docs and diagrams up to date.
+# Edit it like code; Sentinel reads it on every push and pull request.
+# Language guide: https://github.com/Asim-Shoaib/sentinel/blob/main/docs/little-language.md
+
+ignore "**/*.md", "**/*.lock", "**/*.json";
+ignore "dist/**", "build/**", "node_modules/**", "vendor/**", "coverage/**";
+
+limit tasks 8 per run;
+limit diagrams 3 per run;
+limit comments 10;
+
+part "backend" {
+  paths "backend/**";
+  on push {
+    when changed "backend/**" -> update doc;
+    when added matches /\b(class|interface|record|struct|enum)\s+\w+/ -> redraw class;
+    when changed "backend/**/*.sql" -> redraw er;
+    when lines added > 80 -> redraw sequence;
+  }
+}
+
+part "frontend" {
+  paths "frontend/**";
+  on push {
+    when changed "frontend/**" -> update doc;
+    when added matches /\b(class|interface|record|struct|enum)\s+\w+/ -> redraw class;
+    when lines added > 80 -> redraw sequence;
+  }
+}
+
+on push {
+  when files changed >= 20 -> redraw architecture;
+}
+
+on pr {
+  flag secrets;
+  warn when files changed > 30;
+}
