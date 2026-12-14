@@ -50,6 +50,7 @@ CREATE TABLE Visitors (
     full_name VARCHAR(150) NOT NULL,
     cnic VARCHAR(15) NOT NULL UNIQUE,
     contact_number VARCHAR(50),
+    is_blacklisted BOOLEAN NOT NULL DEFAULT FALSE,
     CHECK (cnic REGEXP '^[0-9]{5}-[0-9]{7}-[0-9]$')
 );
 

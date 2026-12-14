@@ -7,6 +7,10 @@ from backend.utils.db_logger import log_action
 db = Database()
 
 
+class VisitorBlacklistedError(ValueError):
+    """A blacklisted visitor asked for a visit; the API answers it like any other bad request."""
+
+
 def create_visit(
     visitor_id: int,
     site_id: int,
@@ -25,6 +29,8 @@ def create_visit(
         raise ValueError(f"Database error when validating visitor: {e}")
     if not visitor:
         raise ValueError("Visitor not found")
+    if _is_blacklisted(visitor_id):
+        raise VisitorBlacklistedError("Visitor is blacklisted and cannot be granted a visit")
 
     # Validate site exists
     try:
@@ -182,3 +188,9 @@ def get_active_visits() -> List[Dict]:
                     v_copy[dt_field] = None
         processed.append(v_copy)
     return processed
+
+
+def _is_blacklisted(visitor_id: int) -> bool:
+    """Whether security has blacklisted this visitor."""
+    row = db.fetchone("SELECT is_blacklisted FROM Visitors WHERE visitor_id = %s", (visitor_id,))
+    return bool(row and row.get("is_blacklisted"))
