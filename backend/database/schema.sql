@@ -63,6 +63,7 @@ CREATE TABLE Visits (
     status ENUM('pending','checked_in','checked_out','denied') DEFAULT 'pending',
     checkin_time DATETIME NULL,
     checkout_time DATETIME NULL,
+    expected_duration_minutes INT NOT NULL DEFAULT 120,
     issue_date DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (visitor_id) REFERENCES Visitors(visitor_id),
     FOREIGN KEY (site_id) REFERENCES Sites(site_id),

@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from backend.services.alert_service import flag_visitor, get_flagged_visitors
+from backend.services.overstay_service import OverstayService
 from backend.utils.auth_dependency import get_current_user_id
 
 router = APIRouter(prefix="/alerts", tags=["alerts"])
@@ -52,3 +53,14 @@ def get_flagged_visitors_endpoint(
     visitors = get_flagged_visitors()
     return {"visitors": visitors, "count": len(visitors)}
 
+
+@router.get("/overstays")
+def get_overstays_endpoint(
+    current_user_id: int = Depends(get_current_user_id),
+):
+    """
+    Visitors still checked in after their expected visit duration.
+    Requires JWT authentication.
+    """
+    overstays = OverstayService().find_overstays()
+    return {"overstays": [o.to_dict() for o in overstays], "count": len(overstays)}
